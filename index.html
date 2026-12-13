@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nu Nocki Group | Independent Label, Philadelphia</title>
-<meta name="description" content="Nu Nocki Group is an independent record label from Philadelphia, home of Jay Gip. Stream the latest music, watch the videos and support the artist.">
+<title>Nu Nocki Group</title>
+<meta name="claude:search" content="Website for an independent record label from Philadelphia, in black and gold with a rocket logo. It features a new single with a release countdown, the label's catalog, its artist, videos, news, services and booking contact. Built like a major label home page with an animated subway tunnel hero and 3D tilting release artwork.">
+<meta name="description" content="Nu Nocki Group is an independent record label from Philadelphia, home of Jay Gip. New single Curse out January 15, 2027.">
 <meta property="og:title" content="Nu Nocki Group">
-<meta property="og:description" content="Independent label from Philadelphia, home of Jay Gip.">
+<meta property="og:description" content="Independent label from Philadelphia, home of Jay Gip. Curse, out January 15, 2027.">
 <meta property="og:image" content="https://nunockigroup.com/assets/logo-gold.png">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.png">
@@ -14,7 +15,200 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<style>
+/* VOICE  occasion: a confident label home page, quiet luxury, no hype
+   IDEA   a subway platform at night, where the Curse video was shot; gold rails like the logo's twin rules
+   PICTURE a drawn tunnel with a train's headlights coming toward you, CURSE set huge in front
+   COLOUR black ground, brand gold, off-white text, deep red for the new single, navy as support
+   TYPE   Archivo extra-wide 800 caps (from the NU~NOCKI wordmark) + Archivo text
+   LAYOUT laptop: full-bleed tunnel, title and countdown in the dark left wall; phone: tunnel band, then title, countdown, buttons */
+:root{color-scheme:dark;--bg:#000;--ink:#EFE9DC;--mute:#A39B8C;--gold:#C9A24A;--gold-hi:#E2C47E;--red:#8E1B1B;--navy:#1E2B42;--panel:#0d0c0a;--line:rgba(201,162,74,.28);--wide:125%}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.disp{font-stretch:var(--wide);font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+.rails{border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:16px 0;margin-bottom:44px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+.rails h2{font-size:clamp(28px,4.4vw,48px)}
+.rails p{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:inherit;font-size:15px;font-weight:700;font-stretch:var(--wide);letter-spacing:.03em;text-decoration:none;padding:12px 24px;border:2px solid var(--gold);background:var(--gold);color:#000;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
+.btn.line{background:transparent;color:var(--gold)}
+.btn.line:hover{background:var(--gold);color:#000}
+.btn.soon{background:transparent;border-style:dashed;color:var(--mute);border-color:var(--mute);cursor:default}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:34px;width:auto}
+.brand span{font-stretch:var(--wide);font-weight:800;font-size:15px;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+.navlinks{display:flex;gap:26px;font-size:15px;align-items:center}
+.navlinks a{text-decoration:none;color:var(--mute);transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks .cta{color:#000;background:var(--gold);padding:8px 14px;font-weight:700}
+.navlinks .cta:hover{color:#000;background:var(--gold-hi)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--gold);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}
+@media(max-width:900px){
+.menu-btn{display:block}
+.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#000;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px max(5vw,16px) 18px}
+.navlinks.open{display:flex}
+.navlinks a{padding:13px 0;font-size:18px;border-bottom:1px solid rgba(201,162,74,.12)}
+.navlinks .cta{margin-top:12px;text-align:center;border:0}
+}
+/* hero */
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-block:64px}
+.copy{max-width:660px}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-weight:700;font-size:15px}
+.kicker img{height:26px;width:auto}
+.hero h1{font-size:clamp(76px,11vw,168px);color:var(--ink);margin:14px 0 10px;letter-spacing:-.01em}
+.hero p.lede{font-size:19px;max-width:30ch;color:var(--ink)}
+.count{display:flex;gap:10px;margin:30px 0 28px;flex-wrap:wrap}
+.count div{border:1px solid var(--line);background:rgba(0,0,0,.55);padding:10px 14px 8px;min-width:84px}
+.count b{display:block;font-stretch:var(--wide);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--mute)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.glow{animation:pulse 3.2s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.55}}
+@media(max-width:700px){
+.hero{display:block;min-height:0}
+.hero svg{position:relative;height:300px;display:block}
+.hero .wrap{padding-block:8px 48px}
+.hero h1{margin-top:6px}
+}
+/* curse feature */
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:stretch}
+.cover{aspect-ratio:1;background:radial-gradient(120% 90% at 70% 30%,#3a0d0d 0%,#160505 55%,#000 100%);border:1px solid var(--line);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,32px);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.cover .t{font-size:clamp(56px,9vw,118px);color:var(--ink);position:relative}
+.cover .a{display:flex;justify-content:space-between;align-items:flex-end;position:relative;color:var(--gold);font-weight:700;font-stretch:var(--wide);font-size:15px}
+.cover .a img{height:56px;width:auto}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.specs div{border-bottom:1px solid var(--line);padding:16px 0}
+.specs dt{font-size:14px;color:var(--mute)}
+.specs dd{font-size:18px;font-weight:600}
+.feature h3{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.feature .about{max-width:56ch;margin-bottom:26px;color:var(--ink)}
+.plat{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}.cover{max-width:520px}}
+/* releases */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rel a{text-decoration:none;display:block}
+.art{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.art .t{font-size:clamp(22px,2.6vw,32px);overflow-wrap:anywhere}
+.art .b{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:700;font-stretch:var(--wide)}
+.art .b img{height:28px;width:auto}
+.rel h3{font-size:18px;margin-top:12px}
+.rel p{font-size:14px;color:var(--mute)}
+.c-red{background:var(--red);color:var(--ink)}
+.c-gold{background:var(--gold);color:#000}
+.c-navy{background:var(--navy);color:var(--ink)}
+.c-bone{background:var(--ink);color:#000}
+.c-black{background:#000;color:var(--gold)}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* motion: 3D tilt on artwork, a light sweep, an idle float on phones */
+.tilt{position:relative;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.tilt.live{transition:transform .08s linear}
+.tilt .t{transform:translateZ(42px)}
+.tilt .b,.tilt .a{transform:translateZ(28px)}
+.tilt .b img,.tilt .a img{transform:translateZ(30px)}
+.shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,244,214,.28),rgba(255,244,214,0) 55%);opacity:var(--so,.35);transition:opacity .3s}
+.sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sweep::before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,244,214,.22),rgba(255,255,255,0));transform:skewX(-12deg)}
+.hero h1{text-shadow:1px 1px 0 #8a6d2c,2px 2px 0 #7a5f25,3px 3px 0 #6a521f,4px 4px 0 #5a4519,5px 5px 0 #4a3914,6px 6px 0 #3a2c0f,14px 18px 28px rgba(0,0,0,.8);transform:perspective(900px) rotateY(var(--hy,0deg)) rotateX(var(--hx,0deg));transition:transform .4s ease-out;transform-origin:left center}
+.cover .t{text-shadow:1px 1px 0 #6b1414,2px 2px 0 #5a1010,3px 3px 0 #480c0c,4px 4px 0 #360909,10px 14px 22px rgba(0,0,0,.7)}
+@media(prefers-reduced-motion:no-preference){
+.sweep::before{animation:sweep 6.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.cover .a img{animation:bob 4.5s ease-in-out infinite}
+.cover .halo{animation:pulse 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+}
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+.tilt{animation:float 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+}
+@keyframes sweep{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes bob{50%{transform:translateZ(30px) translateY(-8px)}}
+@keyframes float{0%,100%{transform:perspective(900px) rotateX(3deg) rotateY(-7deg)}50%{transform:perspective(900px) rotateX(-2deg) rotateY(7deg)}}
+.cat{margin-top:48px;border-top:2px solid var(--gold)}
+.cat li{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.cat .n{font-weight:700;font-size:18px}
+.cat .y{color:var(--mute);font-variant-numeric:tabular-nums}
+.cat a{color:var(--gold);font-weight:700;font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cat a:hover{text-decoration:underline}
+/* artist */
+.artist{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.portrait{aspect-ratio:4/5;background:linear-gradient(160deg,#141210,#000);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait img{width:46%;opacity:.95}
+.portrait span{position:absolute;left:18px;bottom:16px;font-size:13px;color:var(--mute)}
+.artist h3{font-size:clamp(40px,6vw,72px);color:var(--gold)}
+.artist .role{color:var(--mute);margin:8px 0 18px}
+.artist p.bio{max-width:58ch;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0 24px;margin:26px 0;border-top:1px solid var(--line)}
+.facts div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--mute)}
+.facts dd{font-weight:600}
+@media(max-width:820px){.artist{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.vid a{text-decoration:none;display:block}
+.screen{aspect-ratio:16/9;position:relative;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.screen svg{position:absolute;inset:0;width:100%;height:100%}
+.play{position:relative;width:76px;height:76px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s}
+.play::after{content:"";border-left:22px solid #000;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.vid a:hover .play{transform:scale(1.08)}
+.screen .tag{position:absolute;left:14px;top:12px;font-size:13px;font-weight:700;background:#000;color:var(--gold);padding:4px 10px;border:1px solid var(--line)}
+.vid h3{font-size:18px;margin-top:12px}
+.vid p{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.vids{grid-template-columns:minmax(0,1fr)}}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.post{border-top:2px solid var(--gold);padding-top:16px}
+.post time{font-size:14px;color:var(--gold);font-weight:700}
+.post h3{font-size:22px;line-height:1.2;margin:8px 0 10px}
+.post p{color:var(--mute);font-size:16px}
+@media(max-width:820px){.news{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* label */
+.label{background:var(--panel);border-block:1px solid var(--line)}
+.labtop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center;margin-bottom:48px}
+.labtop img{max-width:340px;width:100%}
+.labtop p{font-size:19px;max-width:52ch}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.svc div{border-top:1px solid var(--line);padding:22px 0 26px}
+.svc h3{font-size:19px;color:var(--gold);margin-bottom:6px}
+.svc p{color:var(--mute);font-size:16px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.labtop{grid-template-columns:minmax(0,1fr)}.labtop img{max-width:220px}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
+/* support + contact */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{border:1px solid var(--line);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.box h3{font-size:clamp(24px,3vw,32px)}
+.box p{color:var(--mute)}
+.box small{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.contact div{border-top:1px solid var(--line);padding-top:16px}
+.contact h3{font-size:15px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.contact a,.contact span{font-size:20px;font-weight:700;color:var(--gold);text-decoration:none;overflow-wrap:anywhere}
+.contact a:hover{text-decoration:underline}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+.closer{text-align:center;border-top:1px solid var(--line)}
+.closer img{width:72px;margin:0 auto 20px}
+.closer h2{font-size:clamp(34px,6vw,68px);margin-bottom:22px}
+.closer .ctas{justify-content:center}
+footer{border-top:2px solid var(--gold);padding:44px 0 56px}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.foot img{width:150px}
+.foot nav{display:flex;gap:10px 24px;flex-wrap:wrap}
+.foot nav a{color:var(--mute);text-decoration:none;font-size:15px}
+.foot nav a:hover{color:var(--ink)}
+.foot p{font-size:14px;color:var(--mute);margin-top:16px}
+</style>
 </head>
 <body>
 
@@ -22,119 +216,186 @@
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Nu Nocki Group home">
       <img src="assets/rocket-gold.png" alt="">
-      <span>NU NOCKI GROUP<span class="tm">™</span></span>
+      <span>NU NOCKI GROUP™</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <nav class="navlinks" id="navlinks">
-      <a href="about.html">About</a>
-      <a href="#music">Music</a>
+      <a href="#curse">Curse</a>
+      <a href="#releases">Releases</a>
+      <a href="#artists">Artists</a>
       <a href="#videos">Videos</a>
-      <a href="#artist">Artist</a>
-      <a href="#support">Support</a>
-      <a href="#join">Drop alerts</a>
-      <a href="epk.html">EPK</a>
+      <a href="#news">News</a>
+      <a href="#label">The label</a>
+      <a href="about.html">About</a>
       <a href="#contact">Contact</a>
+      <a class="cta" href="#curse">Pre-save Curse</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
-<section class="hero">
+<section class="hero" aria-label="Curse, the new single from Jay Gip">
+  <svg id="tunnel" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="lockup">
-      <img class="rocket" src="assets/rocket-hero.png" alt="">
-      <img class="word" src="assets/wordmark-gold.png" alt="NU NOCKI GROUP logo">
-    </div>
-    <h1 class="display">New music from Jay Gip</h1>
-    <p>Disappear is out now, presented by Nu Nocki Group. Stream it everywhere.</p>
-    <div class="ctas">
-      <a class="btn" href="#music">Listen now</a>
-      <a class="btn line" data-site="laylo" target="_blank" rel="noopener">Get drop alerts</a>
-    </div>
-  </div>
-</section>
-
-<section id="music">
-  <div class="wrap">
-    <div class="railed"><h2 class="display">Music</h2><p>Stream on Spotify, Apple Music and YouTube</p></div>
-    <div id="releaseList"></div>
-    <div class="player" id="spotifyPlayer"></div>
-    <div class="platforms" data-needs="spotify appleMusic youtube">
-      <a class="btn line" data-site="spotify" target="_blank" rel="noopener">Spotify</a>
-      <a class="btn line" data-site="appleMusic" target="_blank" rel="noopener">Apple Music</a>
-      <a class="btn line" data-site="youtube" target="_blank" rel="noopener">YouTube</a>
+    <div class="copy">
+      <div class="kicker"><img src="assets/rocket-gold.png" alt="">Nu Nocki Group presents</div>
+      <h1 class="disp">Curse</h1>
+      <p class="lede">The new single from Jay Gip. Out Friday, January 15, 2027.</p>
+      <div class="count" id="count" aria-live="off">
+        <div><b id="cd-d">00</b><span>days</span></div>
+        <div><b id="cd-h">00</b><span>hours</span></div>
+        <div><b id="cd-m">00</b><span>minutes</span></div>
+        <div><b id="cd-s">00</b><span>seconds</span></div>
+      </div>
+      <div class="ctas">
+        <a class="btn" data-link="presave" data-soon="Pre-save link coming soon" target="_blank" rel="noopener">Pre-save Curse</a>
+        <a class="btn line" href="#releases">Hear the catalog</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="videos" data-needs="videos">
+<section id="curse" class="band">
   <div class="wrap">
-    <div class="railed"><h2 class="display">Videos</h2><p>Official music videos</p></div>
-    <div class="videos" id="videoList"></div>
-  </div>
-</section>
-
-<section id="artist">
-  <div class="wrap">
-    <div class="railed"><h2 class="display">Artist</h2><p>Roster</p></div>
-    <div class="artist">
-      <div class="photo"><img class="mark" src="assets/rocket-gold.png" alt=""></div>
+    <div class="rails"><h2 class="disp">New single</h2><p>January 15, 2027</p></div>
+    <div class="feature">
+      <div class="cover tilt" aria-label="Curse cover panel">
+        <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#C9A24A" fill="none" opacity=".5">
+            <path d="M-20 430 L520 400" stroke-width="3"/><path d="M-20 446 L520 416" stroke-width="1.5"/>
+          </g>
+          <circle class="halo" cx="380" cy="150" r="90" fill="#C9A24A" opacity=".08"/><circle class="halo" cx="380" cy="150" r="46" fill="#C9A24A" opacity=".12"/>
+        </svg>
+        <div class="t disp">Curse</div>
+        <div class="a"><span>JAY GIP</span><img src="assets/rocket-gold.png" alt=""></div>
+        <span class="sweep" style="--d:1.2s"></span><span class="shine"></span>
+      </div>
       <div>
-        <h3 class="display">Jay Gip<span class="tm">™</span></h3>
-        <p class="sub">Rapper and recording artist, Philadelphia</p>
-        <p>Jay Gip is an independent rapper from the Feltonville section of Philadelphia. He has been building his catalog since 2016, and he founded Nu Nocki Group to release his music on his own terms.</p>
-        <p>His latest single, Disappear, is out now, following Finish and Fling.</p>
-        <div class="ctas">
-          <a class="btn" href="epk.html">View press kit</a>
-          <a class="btn line" data-site="instagram" target="_blank" rel="noopener">Instagram</a>
+        <h3 class="disp">Curse</h3>
+        <p class="about">A street rap record from Jay Gip, and his first release of 2027. The official video was shot on the Broad Street Line in Philadelphia.</p>
+        <dl class="specs">
+          <div><dt>Artist</dt><dd>Jay Gip</dd></div>
+          <div><dt>Release date</dt><dd>Jan 15, 2027</dd></div>
+          <div><dt>Producer</dt><dd>YoungBurnz</dd></div>
+          <div><dt>Label</dt><dd>Nu Nocki Group</dd></div>
+          <div><dt>Genre</dt><dd>Street rap</dd></div>
+          <div><dt>Format</dt><dd>Single and official video</dd></div>
+        </dl>
+        <div class="plat">
+          <a class="btn" data-link="presave" data-soon="Pre-save link coming soon" target="_blank" rel="noopener">Pre-save Curse</a>
+          <a class="btn line" data-link="curseSpotify" data-soon="Spotify on Jan 15" target="_blank" rel="noopener">Spotify</a>
+          <a class="btn line" data-link="curseApple" data-soon="Apple Music on Jan 15" target="_blank" rel="noopener">Apple Music</a>
+          <a class="btn line" data-link="curseYoutube" data-soon="YouTube on Jan 15" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="merch">
+<section id="releases" class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="join">
-      <img src="assets/rocket-gold.png" alt="">
-      <h2 class="display">Jay Gip merch is coming</h2>
-      <p>Official Jay Gip merch is on the way. Follow on Instagram to be first to know when it drops.</p>
-      <a class="btn line" data-site="instagram" target="_blank" rel="noopener">Follow @gplay215</a>
+    <div class="rails"><h2 class="disp">Releases</h2><p>Nu Nocki Group catalog</p></div>
+    <div class="grid4" id="relGrid"></div>
+    <ul class="cat" id="catList"></ul>
+  </div>
+</section>
+
+<section id="artists" class="band label">
+  <div class="wrap">
+    <div class="rails"><h2 class="disp">Artists</h2><p>The roster</p></div>
+    <div class="artist">
+      <div class="portrait"><img src="assets/rocket-hero.png" alt=""><span>Founding artist</span></div>
+      <div>
+        <h3 class="disp">Jay Gip™</h3>
+        <p class="role">Rapper, singer and songwriter, Philadelphia</p>
+        <p class="bio">Jay Gip is a rapper, singer and songwriter from Philadelphia and the founder of Nu Nocki Group. Raised around his father's studio sessions of soul, blues, and West African and Caribbean music, he blends trap, harmonized R&amp;B, dancehall and reggaeton into a sound all his own. He has performed in Los Angeles and across California, earned spins on Power 99 and became his own feature. His new single "Curse" is out January 15, 2027.</p>
+        <dl class="facts">
+          <div><dt>Hometown</dt><dd>Philadelphia, PA</dd></div>
+          <div><dt>Genre</dt><dd>Hip-hop</dd></div>
+          <div><dt>Active since</dt><dd>2016</dd></div>
+          <div><dt>Instagram</dt><dd>@gplay215</dd></div>
+        </dl>
+        <div class="ctas">
+          <a class="btn" href="about.html">Read the full bio</a>
+          <a class="btn line" href="epk.html">Press kit</a>
+          <a class="btn line" data-link="spotify" target="_blank" rel="noopener">Spotify</a>
+          <a class="btn line" data-link="appleMusic" target="_blank" rel="noopener">Apple Music</a>
+          <a class="btn line" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="support" data-needs="support">
+<section id="videos" class="band">
   <div class="wrap">
-    <div class="join">
-      <img src="assets/rocket-gold.png" alt="">
-      <h2 class="display">Support the music</h2>
-      <p>Every dollar goes straight into new songs, videos and shows. Pick any amount you want.</p>
-      <a class="btn" data-site="support" target="_blank" rel="noopener">Support Jay Gip</a>
-      <span class="secure">Secure checkout by Stripe</span>
+    <div class="rails"><h2 class="disp">Videos</h2><p>Official music videos</p></div>
+    <div class="vids" id="vidGrid"></div>
+  </div>
+</section>
+
+<section id="news" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="rails"><h2 class="disp">News</h2><p>From the label</p></div>
+    <div class="news" id="newsGrid"></div>
+  </div>
+</section>
+
+<section id="label" class="band label">
+  <div class="wrap">
+    <div class="labtop">
+      <img src="assets/logo-gold.png" alt="NU NOCKI GROUP logo">
+      <div>
+        <div class="rails" style="margin-bottom:24px"><h2 class="disp">The label</h2><p>Philadelphia, PA</p></div>
+        <p>Nu Nocki Group is an independent record label based in Philadelphia. We sign, record, produce, finish and release music, and we get it to listeners on every major streaming platform. Our founding artist is Jay Gip.</p>
+      </div>
+    </div>
+    <div class="svc">
+      <div><h3>Artist development</h3><p>From first demo to release: song selection, release planning, artwork, branding and promotion.</p></div>
+      <div><h3>Distribution</h3><p>Releases to Spotify, Apple Music, YouTube and every major platform under the Nu Nocki Group Presents banner.</p></div>
+      <div><h3>Recording</h3><p>Sessions run and overseen by the label to capture the final performance for every record.</p></div>
+      <div><h3>Production</h3><p>Beats, arrangement and sound, built with our producers.</p></div>
+      <div><h3>Mixing and mastering</h3><p>Every release is finished and ready for streaming.</p></div>
+      <div><h3>Videos and content</h3><p>Official music videos and visual content behind each release.</p></div>
     </div>
   </div>
 </section>
 
-<section id="join" data-needs="laylo">
-  <div class="wrap">
-    <div class="join">
-      <img src="assets/rocket-gold.png" alt="">
-      <h2 class="display">Get drop alerts</h2>
-      <p>Get a text or email the moment new music, videos or merch drop. No spam, just releases.</p>
-      <a class="btn" data-site="laylo" target="_blank" rel="noopener">Sign up for alerts</a>
+<section class="band">
+  <div class="wrap duo">
+    <div class="box">
+      <h3 class="disp">Support the music</h3>
+      <p>Every dollar goes into new songs, videos and shows. Pick any amount.</p>
+      <a class="btn" data-link="support" target="_blank" rel="noopener">Support Jay Gip</a>
+      <small>Secure checkout by Stripe</small>
+    </div>
+    <div class="box">
+      <h3 class="disp">Merch is coming</h3>
+      <p>Official Jay Gip merch is on the way. Follow on Instagram to be first when it drops.</p>
+      <a class="btn line" data-link="instagram" target="_blank" rel="noopener">Follow @gplay215</a>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="railed"><h2 class="display">Contact</h2><p>Booking, press and business</p></div>
+    <div class="rails"><h2 class="disp">Contact</h2><p>Booking, press, features, sync and demos</p></div>
     <div class="contact">
-      <div data-needs="email"><h3>Booking and business</h3><a data-site="email" data-show="value"></a></div>
-      <div data-needs="instagram"><h3>Instagram</h3><a data-site="instagram" target="_blank" rel="noopener">@gplay215</a></div>
+      <div><h3>Booking and business</h3><a data-link="email" data-show="1"></a></div>
+      <div><h3>Instagram</h3><a data-link="instagram" target="_blank" rel="noopener">@gplay215</a></div>
       <div><h3>Press</h3><a href="epk.html">Electronic press kit</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band closer">
+  <div class="wrap">
+    <img src="assets/rocket-gold.png" alt="">
+    <h2 class="disp">Curse. January 15.</h2>
+    <div class="ctas">
+      <a class="btn" data-link="presave" data-soon="Pre-save link coming soon" target="_blank" rel="noopener">Pre-save Curse</a>
+      <a class="btn line" data-link="spotify" target="_blank" rel="noopener">Follow on Spotify</a>
     </div>
   </div>
 </section>
@@ -142,13 +403,202 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <img src="assets/logo-gold.png" alt="NU NOCKI GROUP logo">
-    <nav><a href="about.html">About</a><a href="epk.html">EPK</a><a href="#contact">Contact</a></nav>
-    <p>&copy; <span id="year">2026</span> Nu Nocki Group LLC. Philadelphia, PA.</p>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/logo-gold.png" alt="NU NOCKI GROUP logo">
+      <p>© <span id="year">2026</span> Nu Nocki Group LLC. Philadelphia, PA.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#curse">Curse</a><a href="#releases">Releases</a><a href="#artists">Artists</a><a href="#videos">Videos</a><a href="about.html">About</a><a href="epk.html">Press kit</a><a href="#contact">Contact</a>
+    </nav>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
+<script>
+{
+/* ============ SITE SETTINGS: fill in a link and its button turns on ============ */
+const SITE = {
+  presave: '',        // Curse pre-save link (UnitedMasters or a smart link)
+  curseSpotify: '',   // Curse on Spotify, after Jan 15
+  curseApple: '',     // Curse on Apple Music, after Jan 15
+  curseYoutube: '',   // Curse official video ID on YouTube, after release
+  releaseAt: '2027-01-15T00:00:00-05:00',
+  support: 'https://buy.stripe.com/4gM7sM6BJdkN0RadGL0x201',
+  email: 'nunocki@gmail.com',
+  instagram: 'https://www.instagram.com/gplay215/',
+  spotify: 'https://open.spotify.com/artist/4a6RHRdcEw9HMRd12uxAtY',
+  appleMusic: 'https://music.apple.com/us/artist/jay-gip/481744237',
+};
+const RELEASES = [
+  {t:'Curse', d:'Single, Jan 15, 2027', c:'c-red', link:'', soon:true},
+  {t:'Disappear', d:'Single, July 31, 2026', c:'c-gold', link:'https://music.apple.com/us/album/nu-nocki-group-presents-disappear-single/6793273386'},
+  {t:'Finish', d:'Single, 2025', c:'c-navy', link:'https://music.apple.com/us/album/finish-single/1828082868'},
+  {t:'Fling', d:'Single, 2024', c:'c-bone', link:'https://music.apple.com/us/album/fling-single/1775321315'},
+  {t:"Don't Understand", y:'2024', link:'https://music.apple.com/us/album/dont-understand-single/1766421367'},
+  {t:'Grand Slams', y:'2024', link:'https://music.apple.com/us/album/grand-slams-single/1755010755'},
+  {t:'Heart Back', y:'2024', link:'https://music.apple.com/us/album/heart-back-single/1750701175'},
+  {t:'Save Yourself', y:'2023', link:'https://music.apple.com/us/album/save-yourself/1677205429?i=1677205431'},
+  {t:'Dreamers Distraction', y:'2023', link:'https://music.apple.com/us/album/dreamers-distraction/1674958639?i=1674958641'},
+  {t:'Bop Like Dat', y:'2021', link:'https://music.apple.com/us/album/bop-like-dat/1557331358?i=1557331359'},
+  {t:'Resilient', y:'2021', link:'https://music.apple.com/us/album/resilient/1547557379?i=1547557380'},
+  {t:'Pro Hop', y:'2020', link:'https://music.apple.com/us/album/pro-hop/1543261023?i=1543261024'},
+];
+const VIDEOS = [
+  {t:'Jay Gip - Curse (Official Video)', p:'Shot on the Broad Street Line. Premieres with the single.', id:'curseYoutube', tag:'Coming Jan 15', tone:'#3a0d0d'},
+  {t:'Jay Gip - Finish (Official Video)', p:'Watch on YouTube', url:'https://youtu.be/ITtZr5sXMdo', tag:'Out now', tone:'#16213a'},
+];
+const NEWS = [
+  {d:'December 2026', t:'Curse arrives January 15', p:'Jay Gip returns with Curse, a street rap single produced by YoungBurnz, with an official video shot on the Broad Street Line.'},
+  {d:'July 31, 2026', t:'Disappear is out now', p:'The first single under the Nu Nocki Group Presents banner, on every major platform.'},
+  {d:'2025', t:'Finish gets an official video', p:'The Finish single and its official video, now on YouTube.'},
+];
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* releases */
+const big = RELEASES.slice(0,4), rest = RELEASES.slice(4);
+$('#relGrid').innerHTML = big.map((r, i) => {
+  const inner = `<div class="art tilt ${r.c}" style="--d:${(i*0.9).toFixed(1)}s"><div class="t disp">${esc(r.t)}</div><div class="b"><span>JAY GIP</span><img src="assets/rocket-gold.png" alt=""></div><span class="sweep"></span><span class="shine"></span></div><h3>${esc(r.t)}</h3><p>${esc(r.d)}${r.soon?'. Coming soon':''}</p>`;
+  return `<div class="rel">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${inner}</a>` : `<a href="#curse">${inner}</a>`}</div>`;
+}).join('');
+$('#catList').innerHTML = rest.map(r => `<li><span class="n">${esc(r.t)}</span><span class="y">${esc(r.y)}</span>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Listen</a>`:'<span></span>'}</li>`).join('');
+
+/* videos: drawn poster, opens YouTube */
+const poster = tone => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="g${tone.slice(1)}" cx=".7" cy=".4" r=".8"><stop offset="0" stop-color="${tone}"/><stop offset="1" stop-color="#000"/></radialGradient></defs><rect width="160" height="90" fill="url(#g${tone.slice(1)})"/><path d="M0 78 L160 70" stroke="#C9A24A" stroke-width=".8" opacity=".6"/><path d="M0 82 L160 74" stroke="#C9A24A" stroke-width=".4" opacity=".5"/></svg>`;
+$('#vidGrid').innerHTML = VIDEOS.map(v => {
+  const url = v.url || (SITE[v.id] ? 'https://youtu.be/' + SITE[v.id] : '');
+  const inner = `<div class="screen">${poster(v.tone)}<span class="tag">${esc(url && !v.url ? 'Out now' : v.tag)}</span><span class="play" aria-hidden="true"></span></div><h3>${esc(v.t)}</h3><p>${esc(v.p)}</p>`;
+  return `<div class="vid">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="Play ${esc(v.t)}">${inner}</a>` : `<div>${inner}</div>`}</div>`;
+}).join('');
+
+/* news */
+$('#newsGrid').innerHTML = NEWS.map(n => `<article class="post"><time>${esc(n.d)}</time><h3 class="disp" style="font-size:22px">${esc(n.t)}</h3><p>${esc(n.p)}</p></article>`).join('');
+
+/* links from settings; blank links show a clear "coming soon" state */
+$$('[data-link]').forEach(a => {
+  const k = a.dataset.link; let v = SITE[k];
+  if (k === 'curseYoutube' && v) v = 'https://youtu.be/' + v;
+  if (!v) {
+    if (a.dataset.soon) { a.removeAttribute('href'); a.classList.add('soon'); a.classList.remove('line'); a.textContent = a.dataset.soon; a.setAttribute('aria-disabled','true'); }
+    else a.hidden = true;
+    return;
+  }
+  a.href = k === 'email' ? 'mailto:' + v : v;
+  if (a.dataset.show) a.textContent = v;
+});
+const navCta = $('.navlinks .cta'); if (!SITE.presave) navCta.textContent = 'Curse: Jan 15';
+
+/* countdown */
+const target = new Date(SITE.releaseAt).getTime();
+const pad = n => String(n).padStart(2,'0');
+const tick = () => {
+  const left = target - Date.now();
+  if (left <= 0) {
+    $('#count').innerHTML = '<div><b>Out now</b><span>Stream Curse everywhere</span></div>';
+    $('.lede').textContent = 'The new single from Jay Gip. Out now on every platform.';
+    clearInterval(timer); return;
+  }
+  const s = Math.floor(left/1000);
+  $('#cd-d').textContent = pad(Math.floor(s/86400));
+  $('#cd-h').textContent = pad(Math.floor(s%86400/3600));
+  $('#cd-m').textContent = pad(Math.floor(s%3600/60));
+  $('#cd-s').textContent = pad(s%60);
+};
+const timer = setInterval(tick, 1000); tick();
+
+/* tunnel scene: vanishing point right of centre, platform on the left */
+const svg = $('#tunnel');
+const VX = 1130, VY = 430;
+let g = `<defs>
+<radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".25" stop-color="#E2C47E" stop-opacity=".9"/><stop offset="1" stop-color="#C9A24A" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2C47E" stop-opacity=".35"/><stop offset="1" stop-color="#E2C47E" stop-opacity="0"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".38" stop-color="#000" stop-opacity=".92"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>
+<radialGradient id="fog" cx=".7" cy=".48" r=".5"><stop offset="0" stop-color="#3a2a10" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+</defs><rect width="1600" height="900" fill="#050403"/><rect width="1600" height="900" fill="url(#fog)"/>`;
+/* the moving layer: tunnel rings, ceiling lights, ties and platform dots stream toward the viewer */
+const moving = ph => {
+  let m = '';
+  for (let i = -1; i < 13; i++) {
+    const t = Math.pow(0.78, i - ph); if (t > 1.6) continue;
+    const w = 1500*t, h = 1000*t, x = VX - w*0.55, y = VY - h*0.55, r = w*0.35, o = Math.min(1, t) * (i === -1 ? 1 - ph : 1);
+    m += `<path d="M${x.toFixed(1)} ${(y+h).toFixed(1)} L${x.toFixed(1)} ${(y+r).toFixed(1)} Q${x.toFixed(1)} ${y.toFixed(1)} ${(x+r).toFixed(1)} ${y.toFixed(1)} L${(x+w-r).toFixed(1)} ${y.toFixed(1)} Q${(x+w).toFixed(1)} ${y.toFixed(1)} ${(x+w).toFixed(1)} ${(y+r).toFixed(1)} L${(x+w).toFixed(1)} ${(y+h).toFixed(1)}" fill="none" stroke="#C9A24A" stroke-opacity="${((0.05+0.3*Math.min(t,1))*Math.min(1,o*1.5)).toFixed(3)}" stroke-width="${(1+5*t).toFixed(1)}"/>`;
+    const lx = x + w*0.5, ly = y + 12*t;
+    m += `<rect x="${(lx - 60*t).toFixed(1)}" y="${ly.toFixed(1)}" width="${(120*t).toFixed(1)}" height="${(8*t+1).toFixed(1)}" fill="#E2C47E" opacity="${((0.25+0.6*Math.min(t,1))*Math.min(1,o*1.5)).toFixed(2)}"/>`;
+  }
+  for (let i = 0; i < 15; i++) { const t = Math.pow(0.8, i - ph); if (t > 1.05) continue; const y = VY + 28 + (900-VY-28)*t, half = 300*t; m += `<line x1="${(VX - half).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(VX + half).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#C9A24A" stroke-opacity="${(0.08+0.25*t).toFixed(2)}" stroke-width="${(1+3*t).toFixed(1)}"/>`; }
+  return m;
+};
+const dots = ph => { let m = ''; for (let i = 0; i < 24; i++) { const t = Math.pow(0.86, i - ph); if (t > 1.02) continue; const x = VX - 53 + (700 - (VX-53))*t, y = VY + 24 + (900-VY-24)*t; m += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+5*t).toFixed(1)}" fill="#000" opacity=".55"/>`; } return m; };
+g += `<g id="mv"></g>`;
+/* rails */
+[[880,0.9],[1000,0.6],[1300,0.6],[1430,0.9]].forEach(([bx,o]) => { g += `<line x1="${bx}" y1="900" x2="${VX}" y2="${VY+28}" stroke="#C9A24A" stroke-opacity="${o}" stroke-width="3"/>`; });
+/* platform edge with tactile strip */
+g += `<path d="M0 900 L760 900 L${VX-46} ${VY+24} L${VX-140} ${VY+24} L0 ${VY+120} Z" fill="#0b0906"/>`;
+g += `<path d="M640 900 L760 900 L${VX-46} ${VY+24} L${VX-60} ${VY+24} Z" fill="#C9A24A" opacity=".75"/>`;
+g += `<g id="dt"></g>`;
+/* train front and headlights */
+g += `<g id="train">`;
+g += `<polygon points="${VX-30},${VY+4} ${VX+30},${VY+4} ${VX+520},900 ${VX-470},900" fill="url(#beam)"/>`;
+g += `<rect x="${VX-44}" y="${VY-46}" width="88" height="74" rx="10" fill="#0e0c09" stroke="#C9A24A" stroke-opacity=".5"/>`;
+g += `<rect x="${VX-30}" y="${VY-36}" width="60" height="22" rx="4" fill="#1d1810"/>`;
+g += `<g class="glow"><circle cx="${VX-24}" cy="${VY+10}" r="44" fill="url(#hl)"/><circle cx="${VX+24}" cy="${VY+10}" r="44" fill="url(#hl)"/></g>`;
+g += `<circle cx="${VX-24}" cy="${VY+10}" r="6" fill="#FFF6DF"/><circle cx="${VX+24}" cy="${VY+10}" r="6" fill="#FFF6DF"/>`;
+g += `</g>`;
+g += `<rect width="1600" height="900" fill="url(#shade)" class="shade"/>`;
+svg.innerHTML = g;
+const mv = svg.querySelector('#mv'), dt = svg.querySelector('#dt'), train = svg.querySelector('#train');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+mv.innerHTML = moving(0); dt.innerHTML = dots(0);
+let ph = 0, last = 0, onScreen = true, px = 0, py = 0, cx = 0, cy = 0;
+const heroEl = $('.hero');
+const io = new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }); io.observe(heroEl);
+const step = now => {
+  requestAnimationFrame(step);
+  if (!onScreen || document.hidden || now - last < 33) return;
+  const dtm = Math.min(100, now - last || 33); last = now;
+  ph = (ph + dtm / 1400) % 1;
+  mv.innerHTML = moving(ph); dt.innerHTML = dots(ph);
+  cx += (px - cx) * 0.08; cy += (py - cy) * 0.08;
+  const sway = Math.sin(now / 900) * 2;
+  mv.setAttribute('transform', `translate(${(cx * -14).toFixed(1)} ${(cy * -8).toFixed(1)})`);
+  train.setAttribute('transform', `translate(${(cx * -24).toFixed(1)} ${(cy * -12 + sway).toFixed(1)})`);
+  h1.style.setProperty('--hy', (cx * 6).toFixed(2) + 'deg');
+  h1.style.setProperty('--hx', (cy * -4).toFixed(2) + 'deg');
+};
+const h1 = $('.hero h1');
+if (!still) {
+  heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1; });
+  heroEl.addEventListener('pointerleave', () => { px = 0; py = 0; });
+  requestAnimationFrame(step);
+}
+
+/* 3D tilt on artwork: follows the pointer on a computer; floats by itself on a phone */
+if (!still && matchMedia('(hover: hover)').matches) {
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.tilt');
+    $$('.tilt.live').forEach(c => { if (c !== card) { c.classList.remove('live'); c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); c.style.setProperty('--so','.35'); } });
+    if (!card) return;
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add('live');
+    card.style.setProperty('--ry', ((x - 0.5) * 18).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
+    card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    card.style.setProperty('--so', '.9');
+  });
+}
+const fitShade = () => { svg.querySelector('.shade').style.display = innerWidth <= 700 ? 'none' : ''; };
+const ro = new ResizeObserver(fitShade); ro.observe(document.body); fitShade();
+
+/* mobile menu */
+const mb = $('.menu-btn'), nl = $('.navlinks');
+mb.addEventListener('click', () => { const open = nl.classList.toggle('open'); mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; });
+$$('a', nl).forEach(a => a.addEventListener('click', () => { nl.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; }));
+
+$('#year').textContent = new Date().getFullYear();
+}
+</script>
 </body>
 </html>
