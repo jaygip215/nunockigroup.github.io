@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nu Nocki Group</title>
-<meta name="claude:search" content="Home page for an independent record label from Philadelphia, in black and gold with a rocket logo. It features a new single with a release countdown, the label's catalog, its artist, videos, news, services and booking contact. Built like a major label home page with an animated subway tunnel hero and 3D tilting release artwork.">
+<meta name="claude:search" content="Home page for an independent record label from Philadelphia, in black and gold with a rocket logo. It features a new single with a release countdown, the label's catalog, its artist, videos, news, services and booking contact. Built like a major label home page with an animated rocket launch hero and 3D tilting release artwork.">
 <meta name="description" content="Nu Nocki Group is an independent record label from Philadelphia, home of Jay Gip. New single Curse out January 15, 2027.">
 <meta property="og:title" content="Nu Nocki Group">
 <meta property="og:description" content="Independent label from Philadelphia, home of Jay Gip. Curse, out January 15, 2027.">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/nng.css?v=06a5">
+<link rel="stylesheet" href="assets/nng.css?v=rkt1">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
 <main id="top">
 
 <section class="hero" aria-label="Curse, the new single from Jay Gip">
-  <svg id="tunnel" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+  <canvas id="launch" aria-hidden="true"></canvas>
   <div class="wrap main">
     <div class="copy">
       <div class="kicker"><img src="assets/rocket-gold.png" alt="">Nu Nocki Group presents</div>
@@ -329,69 +329,145 @@ const tick = () => {
 };
 const timer = setInterval(tick, 1000); tick();
 
-/* tunnel scene: vanishing point right of centre, platform on the left */
-const svg = $('#tunnel');
-const VX = 1130, VY = 430;
-let g = `<defs>
-<radialGradient id="hl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1C9"/><stop offset=".25" stop-color="#E2C47E" stop-opacity=".9"/><stop offset="1" stop-color="#C9A24A" stop-opacity="0"/></radialGradient>
-<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2C47E" stop-opacity=".35"/><stop offset="1" stop-color="#E2C47E" stop-opacity="0"/></linearGradient>
-<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".38" stop-color="#000" stop-opacity=".92"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient>
-<radialGradient id="fog" cx=".7" cy=".48" r=".5"><stop offset="0" stop-color="#3a2a10" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-</defs><rect width="1600" height="900" fill="#050403"/><rect width="1600" height="900" fill="url(#fog)"/>`;
-/* the moving layer: tunnel rings, ceiling lights, ties and platform dots stream toward the viewer */
-const moving = ph => {
-  let m = '';
-  for (let i = -1; i < 13; i++) {
-    const t = Math.pow(0.78, i - ph); if (t > 1.6) continue;
-    const w = 1500*t, h = 1000*t, x = VX - w*0.55, y = VY - h*0.55, r = w*0.35, o = Math.min(1, t) * (i === -1 ? 1 - ph : 1);
-    m += `<path d="M${x.toFixed(1)} ${(y+h).toFixed(1)} L${x.toFixed(1)} ${(y+r).toFixed(1)} Q${x.toFixed(1)} ${y.toFixed(1)} ${(x+r).toFixed(1)} ${y.toFixed(1)} L${(x+w-r).toFixed(1)} ${y.toFixed(1)} Q${(x+w).toFixed(1)} ${y.toFixed(1)} ${(x+w).toFixed(1)} ${(y+r).toFixed(1)} L${(x+w).toFixed(1)} ${(y+h).toFixed(1)}" fill="none" stroke="#C9A24A" stroke-opacity="${((0.05+0.3*Math.min(t,1))*Math.min(1,o*1.5)).toFixed(3)}" stroke-width="${(1+5*t).toFixed(1)}"/>`;
-    const lx = x + w*0.5, ly = y + 12*t;
-    m += `<rect x="${(lx - 60*t).toFixed(1)}" y="${ly.toFixed(1)}" width="${(120*t).toFixed(1)}" height="${(8*t+1).toFixed(1)}" fill="#E2C47E" opacity="${((0.25+0.6*Math.min(t,1))*Math.min(1,o*1.5)).toFixed(2)}"/>`;
-  }
-  for (let i = 0; i < 15; i++) { const t = Math.pow(0.8, i - ph); if (t > 1.05) continue; const y = VY + 28 + (900-VY-28)*t, half = 300*t; m += `<line x1="${(VX - half).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(VX + half).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#C9A24A" stroke-opacity="${(0.08+0.25*t).toFixed(2)}" stroke-width="${(1+3*t).toFixed(1)}"/>`; }
-  return m;
-};
-const dots = ph => { let m = ''; for (let i = 0; i < 24; i++) { const t = Math.pow(0.86, i - ph); if (t > 1.02) continue; const x = VX - 53 + (700 - (VX-53))*t, y = VY + 24 + (900-VY-24)*t; m += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+5*t).toFixed(1)}" fill="#000" opacity=".55"/>`; } return m; };
-g += `<g id="mv"></g>`;
-/* rails */
-[[880,0.9],[1000,0.6],[1300,0.6],[1430,0.9]].forEach(([bx,o]) => { g += `<line x1="${bx}" y1="900" x2="${VX}" y2="${VY+28}" stroke="#C9A24A" stroke-opacity="${o}" stroke-width="3"/>`; });
-/* platform edge with tactile strip */
-g += `<path d="M0 900 L760 900 L${VX-46} ${VY+24} L${VX-140} ${VY+24} L0 ${VY+120} Z" fill="#0b0906"/>`;
-g += `<path d="M640 900 L760 900 L${VX-46} ${VY+24} L${VX-60} ${VY+24} Z" fill="#C9A24A" opacity=".75"/>`;
-g += `<g id="dt"></g>`;
-/* train front and headlights */
-g += `<g id="train">`;
-g += `<polygon points="${VX-30},${VY+4} ${VX+30},${VY+4} ${VX+520},900 ${VX-470},900" fill="url(#beam)"/>`;
-g += `<rect x="${VX-44}" y="${VY-46}" width="88" height="74" rx="10" fill="#0e0c09" stroke="#C9A24A" stroke-opacity=".5"/>`;
-g += `<rect x="${VX-30}" y="${VY-36}" width="60" height="22" rx="4" fill="#1d1810"/>`;
-g += `<g class="glow"><circle cx="${VX-24}" cy="${VY+10}" r="44" fill="url(#hl)"/><circle cx="${VX+24}" cy="${VY+10}" r="44" fill="url(#hl)"/></g>`;
-g += `<circle cx="${VX-24}" cy="${VY+10}" r="6" fill="#FFF6DF"/><circle cx="${VX+24}" cy="${VY+10}" r="6" fill="#FFF6DF"/>`;
-g += `</g>`;
-g += `<rect width="1600" height="900" fill="url(#shade)" class="shade"/>`;
-svg.innerHTML = g;
-const mv = svg.querySelector('#mv'), dt = svg.querySelector('#dt'), train = svg.querySelector('#train');
+/* hero: a rocket lifting off at night; the camera follows it up */
+const cv = $('#launch'), ctx = cv.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-mv.innerHTML = moving(0); dt.innerHTML = dots(0);
-let ph = 0, last = 0, onScreen = true, px = 0, py = 0, cx = 0, cy = 0;
-const heroEl = $('.hero');
-const io = new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }); io.observe(heroEl);
-const step = now => {
-  requestAnimationFrame(step);
-  if (!onScreen || document.hidden || now - last < 33) return;
-  const dtm = Math.min(100, now - last || 33); last = now;
-  ph = (ph + dtm / 1400) % 1;
-  mv.innerHTML = moving(ph); dt.innerHTML = dots(ph);
-  cx += (px - cx) * 0.08; cy += (py - cy) * 0.08;
-  const sway = Math.sin(now / 900) * 2;
-  mv.setAttribute('transform', `translate(${(cx * -14).toFixed(1)} ${(cy * -8).toFixed(1)})`);
-  train.setAttribute('transform', `translate(${(cx * -24).toFixed(1)} ${(cy * -12 + sway).toFixed(1)})`);
-  h1.style.setProperty('--hy', (cx * 6).toFixed(2) + 'deg');
-  h1.style.setProperty('--hx', (cy * -4).toFixed(2) + 'deg');
+const heroEl = $('.hero'), h1 = $('.hero h1');
+let W = 0, H = 0, mobile = false;
+const size = () => {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(1, r.width); H = Math.max(1, r.height); mobile = W < 700;
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
 };
-const h1 = $('.hero h1');
-if (!still) {
+const sprite = stops => { const c = document.createElement('canvas'); c.width = c.height = 128; const p = c.getContext('2d'), g = p.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([o, s]) => g.addColorStop(o, s)); p.fillStyle = g; p.fillRect(0, 0, 128, 128); return c; };
+const puff = sprite([[0, 'rgba(150,132,108,.5)'], [.45, 'rgba(92,80,64,.26)'], [1, 'rgba(40,34,26,0)']]);
+const glow = sprite([[0, 'rgba(255,238,196,1)'], [.22, 'rgba(226,196,126,.7)'], [.55, 'rgba(201,120,40,.22)'], [1, 'rgba(201,120,40,0)']]);
+const stars = Array.from({length: 170}, () => ({x: Math.random(), y: Math.random(), z: .2 + Math.random() * .8, tw: Math.random() * 6.28}));
+const smoke = [];
+let T = 0, lift = 0, vel = 0, alt = 0, px = 0, py = 0, cx = 0, cy = 0;
+const IGN = 1.6;
+const geo = () => { const rh = Math.min(H * (mobile ? .6 : .46), 380); return {rh, rw: rh * .15, rx: W * (mobile ? .5 : .73), padY: H * (mobile ? .84 : .86), cruise: H * (mobile ? .8 : .7)}; };
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+const update = dt => {
+  T += dt;
+  const {rh, rw, rx, padY, cruise} = geo();
+  if (T > IGN) { vel = Math.min(vel + 70 * dt, 460); lift += vel * dt; }
+  alt = Math.max(0, lift - (padY - cruise));
+  const ny = padY - lift + rh * .05;            /* nozzle exit, world y */
+  const thrust = Math.min(1, Math.max(0, (T - .3) / 1.2));
+  /* ground billow while on or near the pad */
+  if (thrust > 0 && lift < rh * 1.4 && smoke.length < 240) for (let i = 0; i < 6; i++) { const s = Math.random() < .5 ? -1 : 1; smoke.push({x: rx + rnd(-rw, rw), y: padY + rh * .05, vx: s * rnd(50, 260), vy: rnd(-40, -5), r: rnd(16, 34), gr: rnd(26, 60), life: 0, max: rnd(3, 5.5)}); }
+  /* trail behind the rocket */
+  if (T > IGN && smoke.length < 260) for (let i = 0; i < 3; i++) smoke.push({x: rx + rnd(-rw * .3, rw * .3), y: ny + rh * .3, vx: rnd(-14, 14), vy: rnd(40, 90), r: rnd(rw * .5, rw * 1.1), gr: rnd(14, 30), life: 0, max: rnd(2.2, 3.6)});
+  for (let i = smoke.length - 1; i >= 0; i--) { const p = smoke[i]; p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .985; p.r += p.gr * dt; if (p.life > p.max || p.y + alt - p.r > H + 40) smoke.splice(i, 1); }
+};
+
+const rocketPath = (rx, ny, rh, rw) => {
+  const top = ny - rh, nose = rh * .27, half = rw / 2, p = new Path2D();
+  p.moveTo(rx, top);
+  p.bezierCurveTo(rx + half * 1.02, top + nose * .3, rx + half, top + nose * .75, rx + half, top + nose);
+  p.lineTo(rx + half, ny - rh * .07); p.lineTo(rx + half * .72, ny); p.lineTo(rx - half * .72, ny); p.lineTo(rx - half, ny - rh * .07);
+  p.lineTo(rx - half, top + nose);
+  p.bezierCurveTo(rx - half, top + nose * .75, rx - half * 1.02, top + nose * .3, rx, top);
+  p.closePath(); return p;
+};
+
+const draw = () => {
+  const {rh, rw, rx: rx0, padY} = geo();
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020202'); bg.addColorStop(1, '#0a0705');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const rx = rx0 + cx * -14, shake = T > .3 && T < IGN + 1.2 ? (Math.random() - .5) * 1.4 : 0;
+  const ny = padY - lift + alt + shake, thrust = Math.min(1, Math.max(0, (T - .3) / 1.2));
+  /* stars: drift down and stretch as the climb speeds up */
+  for (const s of stars) {
+    const y = ((s.y * H + alt * s.z * .35) % (H + 20)) - 10, x = s.x * W + cx * -5 * s.z, len = vel * s.z * .03;
+    ctx.globalAlpha = (.25 + .55 * s.z) * (.75 + .25 * Math.sin(T * 2 + s.tw));
+    ctx.fillStyle = s.z > .8 ? '#F3E6C4' : '#C9B58A';
+    ctx.fillRect(x, y - len, s.z > .85 ? 1.6 : 1.1, Math.max(1.1, len));
+  }
+  ctx.globalAlpha = 1;
+  /* ground, horizon and launch tower, left behind as the camera climbs */
+  const gy = padY + rh * .05 + alt;
+  if (gy < H + 10) {
+    const gg = ctx.createLinearGradient(0, gy, 0, H); gg.addColorStop(0, '#0d0a07'); gg.addColorStop(1, '#030202');
+    ctx.fillStyle = gg; ctx.fillRect(0, gy, W, H - gy + 2);
+    ctx.fillStyle = 'rgba(201,162,74,.35)'; ctx.fillRect(0, gy, W, 1);
+    const tx = rx - rw * 2.3, tw = rw * .8, th = rh * 1.15;
+    ctx.fillStyle = '#0c0a07'; ctx.fillRect(tx - tw / 2, gy - th, tw, th);
+    ctx.strokeStyle = 'rgba(201,162,74,.28)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let k = 0, n = 9; k < n; k++) { const y0 = gy - th + th * k / n, y1 = y0 + th / n; ctx.moveTo(tx - tw / 2, y0); ctx.lineTo(tx + tw / 2, y1); ctx.moveTo(tx + tw / 2, y0); ctx.lineTo(tx - tw / 2, y1); }
+    ctx.rect(tx - tw / 2, gy - th, tw, th);
+    ctx.moveTo(tx + tw / 2, gy - th * .78); ctx.lineTo(rx - rw * .55, gy - th * .78);
+    ctx.moveTo(tx + tw / 2, gy - th * .42); ctx.lineTo(rx - rw * .55, gy - th * .42);
+    ctx.stroke();
+    ctx.fillStyle = '#E2C47E'; ctx.globalAlpha = .55 + .45 * Math.sin(T * 3);
+    ctx.fillRect(tx - 2, gy - th - 6, 4, 4); ctx.globalAlpha = 1;
+  }
+  /* warm light on the smoke from the engine */
+  ctx.globalCompositeOperation = 'lighter';
+  const fy = ny + rh * .05, gsz = rh * (1.6 + .2 * Math.sin(T * 23)) * thrust;
+  if (gsz > 1) { ctx.globalAlpha = .55; ctx.drawImage(glow, rx - gsz, fy - gsz * .6, gsz * 2, gsz * 2); }
+  ctx.globalCompositeOperation = 'source-over';
+  for (const p of smoke) {
+    const sy = p.y + alt, a = Math.min(1, p.life * 3) * (1 - p.life / p.max);
+    ctx.globalAlpha = a * .9; ctx.drawImage(puff, p.x + cx * -10 - p.r, sy - p.r, p.r * 2, p.r * 2);
+  }
+  ctx.globalAlpha = 1;
+  /* flame */
+  if (thrust > 0) {
+    ctx.globalCompositeOperation = 'lighter';
+    const L = rh * (.42 + .07 * Math.sin(T * 31) + .04 * Math.sin(T * 17)) * thrust, nw = rw * .62;
+    const fl = ctx.createLinearGradient(0, fy, 0, fy + L);
+    fl.addColorStop(0, 'rgba(255,250,232,1)'); fl.addColorStop(.25, 'rgba(255,214,128,.9)'); fl.addColorStop(.65, 'rgba(226,128,40,.45)'); fl.addColorStop(1, 'rgba(201,90,20,0)');
+    ctx.fillStyle = fl; ctx.beginPath();
+    ctx.moveTo(rx - nw / 2, fy); ctx.quadraticCurveTo(rx - nw * .95, fy + L * .45, rx, fy + L); ctx.quadraticCurveTo(rx + nw * .95, fy + L * .45, rx + nw / 2, fy); ctx.fill();
+    ctx.fillStyle = 'rgba(255,252,240,.9)'; ctx.beginPath();
+    ctx.moveTo(rx - nw * .3, fy); ctx.quadraticCurveTo(rx - nw * .35, fy + L * .2, rx, fy + L * .38); ctx.quadraticCurveTo(rx + nw * .35, fy + L * .2, rx + nw * .3, fy); ctx.fill();
+    ctx.globalAlpha = .8; const gs = rw * 2.2; ctx.drawImage(glow, rx - gs, fy - gs * .7, gs * 2, gs * 2); ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  /* rocket: fins, nozzle, body with gold bands and a warm rim light */
+  ctx.fillStyle = '#100d09'; ctx.strokeStyle = 'rgba(201,162,74,.55)'; ctx.lineWidth = 1;
+  [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(rx + s * rw * .5, ny - rh * .24); ctx.lineTo(rx + s * rw * 1.2, ny + rh * .01); ctx.lineTo(rx + s * rw * 1.16, ny + rh * .05); ctx.lineTo(rx + s * rw * .5, ny - rh * .03); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  ctx.fillStyle = '#231d14'; ctx.beginPath(); ctx.moveTo(rx - rw * .3, ny); ctx.lineTo(rx + rw * .3, ny); ctx.lineTo(rx + rw * .36, ny + rh * .05); ctx.lineTo(rx - rw * .36, ny + rh * .05); ctx.closePath(); ctx.fill();
+  const body = rocketPath(rx, ny, rh, rw);
+  const bf = ctx.createLinearGradient(rx - rw / 2, 0, rx + rw / 2, 0);
+  bf.addColorStop(0, '#0b0907'); bf.addColorStop(.4, '#1c1812'); bf.addColorStop(.72, '#3b3224'); bf.addColorStop(1, '#16120d');
+  ctx.fillStyle = bf; ctx.fill(body);
+  ctx.save(); ctx.clip(body);
+  const warm = ctx.createLinearGradient(0, ny, 0, ny - rh * .45); warm.addColorStop(0, `rgba(226,150,70,${.45 * thrust})`); warm.addColorStop(1, 'rgba(226,150,70,0)');
+  ctx.fillStyle = warm; ctx.fillRect(rx - rw, ny - rh, rw * 2, rh);
+  ctx.fillStyle = '#C9A24A';
+  ctx.fillRect(rx - rw, ny - rh + rh * .3, rw * 2, rh * .022);
+  ctx.fillRect(rx - rw, ny - rh * .2, rw * 2, rh * .012);
+  ctx.fillStyle = 'rgba(201,162,74,.85)'; ctx.beginPath(); ctx.arc(rx + rw * .05, ny - rh + rh * .42, rw * .14, 0, 6.283); ctx.fill();
+  ctx.fillStyle = '#0b0907'; ctx.beginPath(); ctx.arc(rx + rw * .05, ny - rh + rh * .42, rw * .09, 0, 6.283); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(226,196,126,.6)'; ctx.lineWidth = 1.2; ctx.beginPath();
+  ctx.moveTo(rx + rw * .5, ny - rh + rh * .27); ctx.lineTo(rx + rw * .5, ny - rh * .07); ctx.stroke();
+  /* keep the headline side dark so the words stay easy to read */
+  if (!mobile) { const sh = ctx.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(0,0,0,.94)'); sh.addColorStop(.38, 'rgba(0,0,0,.82)'); sh.addColorStop(.6, 'rgba(0,0,0,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H); }
+};
+
+size();
+let last = 0, onScreen = true;
+if (still) { for (let i = 0; i < 150; i++) update(1 / 30); draw(); addEventListener('resize', () => { size(); draw(); }); }
+else {
+  addEventListener('resize', size);
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(heroEl);
   heroEl.addEventListener('pointermove', e => { const r = heroEl.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = (e.clientY - r.top) / r.height * 2 - 1; });
   heroEl.addEventListener('pointerleave', () => { px = 0; py = 0; });
+  const step = now => {
+    requestAnimationFrame(step);
+    if (!onScreen || document.hidden || now - last < 30) return;
+    const dt = Math.min(.1, (now - last) / 1000 || .033); last = now;
+    cx += (px - cx) * .08; cy += (py - cy) * .08;
+    update(dt); draw();
+    h1.style.setProperty('--hy', (cx * 6).toFixed(2) + 'deg');
+    h1.style.setProperty('--hx', (cy * -4).toFixed(2) + 'deg');
+  };
   requestAnimationFrame(step);
 }
 
