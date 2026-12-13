@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jay Gip Press Kit | Nu Nocki Group</title>
-<meta name="description" content="Electronic press kit for Jay Gip, independent rapper from Philadelphia on Nu Nocki Group. Bio, music, videos, logos and booking contact.">
-<meta property="og:title" content="Jay Gip Press Kit">
-<meta property="og:description" content="Bio, music, videos, logos and booking for Jay Gip.">
+<title>Jay Gip press kit | Nu Nocki Group</title>
+<meta name="claude:search" content="Electronic press kit for a Philadelphia rapper on an independent label, black and gold with a rocket logo: short and full bio, quick facts, latest releases, videos, press photo spots, logo downloads and booking contact.">
+<meta name="description" content="Press kit for Jay Gip, rapper, singer and songwriter from Philadelphia and founder of Nu Nocki Group. Bio, releases, videos, logos and booking.">
+<meta property="og:title" content="Jay Gip press kit">
+<meta property="og:description" content="Bio, releases, videos, logos and booking for Jay Gip and Nu Nocki Group.">
 <meta property="og:image" content="https://nunockigroup.com/assets/logo-gold.png">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.png">
@@ -14,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/nng.css">
 </head>
 <body>
 
@@ -22,106 +23,145 @@
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="Nu Nocki Group home">
       <img src="assets/rocket-gold.png" alt="">
-      <span>NU NOCKI GROUP<span class="tm">™</span></span>
+      <span>NU NOCKI GROUP™</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
     <nav class="navlinks" id="navlinks">
-      <a href="#bio">Bio</a>
-      <a href="#music">Music</a>
-      <a href="#videos">Videos</a>
-      <a href="#assets">Logos</a>
-      <a href="#contact">Booking</a>
+      <a href="index.html#artists">Artists</a>
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#videos">Videos</a>
+      <a href="index.html#news">News</a>
       <a href="about.html">About</a>
-      <a href="index.html">Main site</a>
+      <a href="epk.html" aria-current="page">Press kit</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta" href="index.html#curse">Curse: Jan 15</a>
     </nav>
   </div>
 </header>
-
-<main>
-
-<div class="wrap epk-head">
-  <img class="lockup-sm" src="assets/logo-gold.png" alt="NU NOCKI GROUP logo">
-  <div>
-    <h1 class="display">Jay Gip<span class="tm">™</span></h1>
-    <p class="role">Rapper and recording artist from Philadelphia, PA. Nu Nocki Group.</p>
-  </div>
-</div>
-
-<section id="bio">
-  <div class="wrap">
-    <div class="railed"><h2 class="display">Bio</h2></div>
-    <div class="bio">
-      <p>Jay Gip is an independent rapper and recording artist from the Feltonville section of Philadelphia. He has been building his catalog since 2016, from early records like "Critical" (2018) to recent singles like "Fling" (2024), "Finish" (2025) and "Disappear" (2026).</p>
-      <p>Rather than wait on a deal, Jay Gip founded his own label, Nu Nocki Group, to release his music on his own terms. "Disappear" came out under the Nu Nocki Group Presents banner in 2026, and he is now at work on his album.</p>
+<main id="top">
+<section class="band">
+  <div class="wrap epkhead">
+    <div class="rostercard"><img class="rosterimg" src="assets/jay-gip-portrait.jpg" alt="Jay Gip"><div class="name"><b>Jay Gip™</b><span>Nu Nocki Group</span></div></div>
+    <div>
+      <p class="kicker">Electronic press kit</p>
+      <h1 class="disp">Jay Gip</h1>
+      <p class="lede">Jay Gip is a rapper, singer and songwriter from Philadelphia and the founder of Nu Nocki Group. Raised around his father's studio sessions of soul, blues, and West African and Caribbean music, he blends trap, harmonized R&amp;B, dancehall and reggaeton into a sound all his own. He has performed in Los Angeles and across California, earned spins on Power 99 and became his own feature. His new single "Curse" is out January 15, 2027.</p>
+      <div class="ctas">
+        <a class="btn" href="mailto:nunocki@gmail.com?subject=Jay%20Gip%20booking">Book Jay Gip</a>
+        <a class="btn line" href="https://open.spotify.com/artist/4a6RHRdcEw9HMRd12uxAtY" target="_blank" rel="noopener">Spotify</a>
+        <a class="btn line" href="https://music.apple.com/us/artist/jay-gip/481744237" target="_blank" rel="noopener">Apple Music</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="facts">
+<section id="bio" class="band label">
   <div class="wrap">
-    <div class="railed"><h2 class="display">Quick facts</h2></div>
-    <dl class="facts">
-      <div><dt>Hometown</dt><dd>Philadelphia, PA</dd></div>
-      <div><dt>Genre</dt><dd>Hip-hop</dd></div>
-      <div><dt>Label</dt><dd>Nu Nocki Group</dd></div>
-      <div><dt>Active since</dt><dd>2016</dd></div>
-      <div><dt>Latest release</dt><dd>Disappear (2026)</dd></div>
-      <div data-needs="instagram"><dt>Instagram</dt><dd><a data-site="instagram" target="_blank" rel="noopener">@gplay215</a></dd></div>
-    </dl>
-  </div>
-</section>
-
-<section id="music">
-  <div class="wrap">
-    <div class="railed"><h2 class="display">Music</h2><p>Latest releases</p></div>
-    <div id="releaseList"></div>
-    <div class="platforms" data-needs="spotify appleMusic youtube">
-      <a class="btn line" data-site="spotify" target="_blank" rel="noopener">Spotify</a>
-      <a class="btn line" data-site="appleMusic" target="_blank" rel="noopener">Apple Music</a>
-      <a class="btn line" data-site="youtube" target="_blank" rel="noopener">YouTube</a>
+    <div class="rails"><h2 class="disp">Full bio</h2><p>About 300 words, ready to use</p></div>
+    <div class="biogrid">
+      <div>
+        <p>Jay Gip is a rapper, singer and songwriter from the Feltonville section of Philadelphia, and the founder of Nu Nocki Group.</p>
+        <p>His ear for music started early. When he was 10, his father brought him into the recording studio, where he watched sessions come together with live keys, drums and percussion. The music in that room was soul, blues, and West African and Caribbean sounds, and it stayed with him long after he left.</p>
+        <p>He started rapping in high school, inspired by the artists coming out of Philadelphia. At 16 he linked up with producer YoungBurnz and began recording in his basement studio, where the two of them spent years shaping the sound he carries today. Growing up on hip hop, pop and everything in between, Jay Gip never settled into one lane. He is a versatile, experimental artist blending trap, harmonized R&amp;B, dancehall and reggaeton, rooted in the soul and Caribbean music he grew up around.</p>
+        <p>His music has taken him well beyond Philly. He performed in Los Angeles during BET Awards weekend and across California, and those shows drew interest from people who wanted to sign him. Back home, DJ RL played his singles "Look at Me" and "Save Yourself" on Power 99.</p>
+        <p>Jay Gip built his sound without big-name features. When collaborations didn't come through, he taught himself to sing and sharpened his pen until he could carry a record on his own. He became his own feature, and that self-made approach runs through everything he does.</p>
+        <p>It's also why he started Nu Nocki Group. Jay Gip is building the label to become one of the top record labels in the world, grounded in ownership and open to the right partnerships along the way.</p>
+      </div>
+      <aside class="side">
+        <h3>Quick facts</h3>
+        <dl>
+          <div><dt>Hometown</dt><dd>Feltonville, Philadelphia</dd></div>
+          <div><dt>Sound</dt><dd>Trap, harmonized R&amp;B, dancehall, reggaeton</dd></div>
+          <div><dt>Label</dt><dd>Nu Nocki Group</dd></div>
+          <div><dt>Longtime producer</dt><dd>YoungBurnz</dd></div>
+          <div><dt>Radio</dt><dd>Power 99, DJ RL</dd></div>
+          <div><dt>New single</dt><dd>Curse, Jan 15, 2027</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/gplay215/" target="_blank" rel="noopener" style="color:var(--gold)">@gplay215</a></dd></div>
+        </dl>
+      </aside>
     </div>
   </div>
 </section>
 
-<section id="videos" data-needs="videos">
+<section id="music" class="band">
   <div class="wrap">
-    <div class="railed"><h2 class="display">Videos</h2></div>
-    <div class="videos" id="videoList"></div>
+    <div class="rails"><h2 class="disp">Music</h2><p>New single and latest releases</p></div>
+    <ul class="rellist">
+          <li><strong>Curse</strong><span style="color:var(--mute);font-size:15px">Single, Jan 15, 2027. Produced by YoungBurnz</span><span class="btn soon" aria-disabled="true">Out Jan 15</span></li>
+          <li><strong>Disappear</strong><span style="color:var(--mute);font-size:15px">Single, July 31, 2026</span><a class="btn line" href="https://music.apple.com/us/album/nu-nocki-group-presents-disappear-single/6793273386" target="_blank" rel="noopener">Listen</a></li>
+          <li><strong>Finish</strong><span style="color:var(--mute);font-size:15px">Single, 2025</span><a class="btn line" href="https://music.apple.com/us/album/finish-single/1828082868" target="_blank" rel="noopener">Listen</a></li>
+          <li><strong>Fling</strong><span style="color:var(--mute);font-size:15px">Single, 2024</span><a class="btn line" href="https://music.apple.com/us/album/fling-single/1775321315" target="_blank" rel="noopener">Listen</a></li>
+          <li><strong>Don&#39;t Understand</strong><span style="color:var(--mute);font-size:15px">Single, 2024</span><a class="btn line" href="https://music.apple.com/us/album/dont-understand-single/1766421367" target="_blank" rel="noopener">Listen</a></li>
+          <li><strong>Grand Slams</strong><span style="color:var(--mute);font-size:15px">Single, 2024</span><a class="btn line" href="https://music.apple.com/us/album/grand-slams-single/1755010755" target="_blank" rel="noopener">Listen</a></li>
+          <li><strong>Heart Back</strong><span style="color:var(--mute);font-size:15px">Single, 2024</span><a class="btn line" href="https://music.apple.com/us/album/heart-back-single/1750701175" target="_blank" rel="noopener">Listen</a></li>
+          <li><strong>Save Yourself</strong><span style="color:var(--mute);font-size:15px">2023, played on Power 99</span><a class="btn line" href="https://music.apple.com/us/album/save-yourself/1677205429?i=1677205431" target="_blank" rel="noopener">Listen</a></li>
+    </ul>
   </div>
 </section>
 
-<section id="assets">
+<section id="video" class="band label">
   <div class="wrap">
-    <div class="railed"><h2 class="display">Logos</h2><p>Free to use in press and promo</p></div>
-    <div class="assets">
-      <div class="asset"><div class="art"><img src="assets/logo-gold.png" alt="Gold NU NOCKI GROUP logo"></div><a href="assets/logo-gold.png" download>Download gold logo (PNG)</a></div>
-      <div class="asset"><div class="art"><img src="assets/logo-white.png" alt="White NU NOCKI GROUP logo"></div><a href="assets/logo-white.png" download>Download white logo (PNG)</a></div>
-      <div class="asset"><div class="art"><img src="assets/rocket-gold.png" alt="Gold rocket mark"></div><a href="assets/rocket-gold.png" download>Download rocket mark (PNG)</a></div>
+    <div class="rails"><h2 class="disp">Video</h2><p>Official videos</p></div>
+    <ul class="rellist">
+      <li><strong>Curse (Official Video)</strong><span style="color:var(--mute);font-size:15px">Shot on the Broad Street Line</span><span class="btn soon" aria-disabled="true">Jan 15</span></li>
+      <li><strong>Finish (Official Video)</strong><span style="color:var(--mute);font-size:15px">2025</span><a class="btn line" href="https://youtu.be/ITtZr5sXMdo" target="_blank" rel="noopener">Watch</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="artwork" class="band">
+  <div class="wrap">
+    <div class="rails"><h2 class="disp">Artwork</h2><p>Official single cover</p></div>
+    <div class="logos">
+      <div><div class="tile" style="padding:0;aspect-ratio:1"><img src="assets/curse-cover.jpg" alt="Curse single cover art" style="width:100%;height:100%;object-fit:cover"></div><a href="assets/curse-cover.jpg" download>Download Curse cover art</a></div>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section id="logos" class="band label">
   <div class="wrap">
-    <div class="railed"><h2 class="display">Booking</h2><p>Shows, features, press and sync</p></div>
+    <div class="rails"><h2 class="disp">Logos</h2><p>Download for press and promo</p></div>
+    <div class="logos">
+      <div><div class="tile"><img src="assets/logo-gold.png" alt="NU NOCKI GROUP logo in gold"></div><a href="assets/logo-gold.png" download>Download gold logo</a></div>
+      <div><div class="tile"><img src="assets/logo-white.png" alt="NU NOCKI GROUP logo in white"></div><a href="assets/logo-white.png" download>Download white logo</a></div>
+      <div><div class="tile"><img src="assets/rocket-gold.png" alt="Gold rocket mark"></div><a href="assets/rocket-gold.png" download>Download rocket mark</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="band">
+  <div class="wrap">
+    <div class="rails"><h2 class="disp">Booking and press</h2><p>Shows, features, interviews and business</p></div>
     <div class="contact">
-      <div data-needs="email"><h3>Email</h3><a data-site="email" data-show="value"></a></div>
-      <div data-needs="instagram"><h3>Instagram</h3><a data-site="instagram" target="_blank" rel="noopener">@gplay215</a></div>
-      <div class="no-print"><h3>Save this page</h3><a href="#" onclick="window.print();return false;">Print or save as PDF</a></div>
+      <div><h3>Email NU NOCKI GROUP</h3><a href="mailto:nunocki@gmail.com">nunocki@gmail.com</a></div>
+      <div><h3>Instagram</h3><a href="https://www.instagram.com/gplay215/" target="_blank" rel="noopener">@gplay215</a></div>
+      <div><h3>Label</h3><a href="about.html">About Nu Nocki Group</a></div>
     </div>
   </div>
 </section>
-
 </main>
-
-<footer>
+<footer class="bigfoot">
   <div class="wrap">
-    <img src="assets/logo-gold.png" alt="NU NOCKI GROUP logo">
-    <nav><a href="about.html">About</a><a href="index.html">Main site</a></nav>
-    <p>&copy; <span id="year">2026</span> Nu Nocki Group LLC. Philadelphia, PA.</p>
+    <div class="cols">
+      <div class="brandcol">
+        <img src="assets/logo-gold.png" alt="NU NOCKI GROUP logo">
+        <p>Independent record label from Philadelphia, PA. Home of Jay Gip.</p>
+      </div>
+      <div><h4>Music</h4><ul><li><a href="index.html#curse">Curse</a></li><li><a href="index.html#releases">Releases</a></li><li><a href="index.html#videos">Videos</a></li><li><a href="index.html#artists">Artists</a></li></ul></div>
+      <div><h4>Label</h4><ul><li><a href="about.html">About</a></li><li><a href="about.html#label">Services</a></li><li><a href="epk.html">Press kit</a></li><li><a href="index.html#news">News</a></li></ul></div>
+      <div><h4>Connect</h4><ul><li><a href="https://www.instagram.com/gplay215/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://open.spotify.com/artist/4a6RHRdcEw9HMRd12uxAtY" target="_blank" rel="noopener">Spotify</a></li><li><a href="https://music.apple.com/us/artist/jay-gip/481744237" target="_blank" rel="noopener">Apple Music</a></li><li><a href="mailto:nunocki@gmail.com">nunocki@gmail.com</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="year">2026</span> Nu Nocki Group LLC. All rights reserved.</span><span>Philadelphia, PA</span></div>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
+<script>
+{
+const mb = document.querySelector('.menu-btn'), nl = document.querySelector('.navlinks');
+mb.addEventListener('click', () => { const open = nl.classList.toggle('open'); mb.setAttribute('aria-expanded', open); mb.textContent = open ? 'Close' : 'Menu'; });
+nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nl.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; }));
+document.getElementById('year').textContent = new Date().getFullYear();
+}
+</script>
 </body>
 </html>
