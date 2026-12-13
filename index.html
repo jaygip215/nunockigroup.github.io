@@ -346,7 +346,7 @@ const stars = Array.from({length: 170}, () => ({x: Math.random(), y: Math.random
 const smoke = [];
 let T = 0, lift = 0, vel = 0, alt = 0, px = 0, py = 0, cx = 0, cy = 0;
 const IGN = 1.6;
-const geo = () => { const rh = Math.min(H * (mobile ? .6 : .46), 380); return {rh, rw: rh * .15, rx: W * (mobile ? .5 : .73), padY: H * (mobile ? .84 : .86), cruise: H * (mobile ? .8 : .7)}; };
+const geo = () => { const rh = Math.min(H * (mobile ? .6 : .46), 380); return {rh, rw: rh * .15, rx: W * (mobile ? .5 : .73), padY: H * (mobile ? .84 : .8), cruise: H * (mobile ? .8 : .62)}; };
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 const update = dt => {
@@ -382,7 +382,7 @@ const draw = () => {
   const ny = padY - lift + alt + shake, thrust = Math.min(1, Math.max(0, (T - .3) / 1.2));
   /* stars: drift down and stretch as the climb speeds up */
   for (const s of stars) {
-    const y = ((s.y * H + alt * s.z * .35) % (H + 20)) - 10, x = s.x * W + cx * -5 * s.z, len = vel * s.z * .03;
+    const y = ((s.y * H + alt * s.z * .35) % (H + 20)) - 10, x = s.x * W + cx * -5 * s.z, len = vel * s.z * .012;
     ctx.globalAlpha = (.25 + .55 * s.z) * (.75 + .25 * Math.sin(T * 2 + s.tw));
     ctx.fillStyle = s.z > .8 ? '#F3E6C4' : '#C9B58A';
     ctx.fillRect(x, y - len, s.z > .85 ? 1.6 : 1.1, Math.max(1.1, len));
