@@ -284,3 +284,43 @@ footer{border-top:2px solid var(--gold);padding:44px 0 56px}
 .hero{background:radial-gradient(55% 70% at 73% 78%,#2b1d0a 0%,#0a0705 45%,#020202 75%)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:700px){.hero canvas{position:relative;height:300px}}
+/* full yellow theme (Dec 13): rich yellow page, black type and accents; the rocket hero and footer stay night-black */
+:root{color-scheme:light;--y:#F2C230;--bg:var(--y);--ink:#0B0B0A;--mute:#3A3020;--gold:#0B0B0A;--gold-hi:#2A2620;--panel:#EAB61F;--line:rgba(11,11,10,.22)}
+::selection{background:#0B0B0A;color:var(--y)}
+.btn{color:var(--y)}
+.btn:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--y)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--y)}
+.btn.soon{color:var(--mute);border-color:var(--mute)}
+header{background:rgba(242,194,48,.94);border-bottom:1px solid rgba(11,11,10,.18)}
+.brand img,.labtop img,.closer img{filter:brightness(0)}
+.navlinks a{color:var(--ink);opacity:.78}
+.navlinks a:hover{opacity:1}
+.navlinks .cta{color:var(--y);background:var(--ink);opacity:1}
+.navlinks .cta:hover{color:var(--y);background:var(--gold-hi)}
+@media(max-width:900px){.navlinks{background:var(--y)}.navlinks a{border-bottom-color:rgba(11,11,10,.14)}}
+/* the hero keeps its night sky so the rocket launch reads */
+.hero{--ink:#F4EEE0;--mute:#B9AE97;--gold:#F2C230;--gold-hi:#F7D366;--line:rgba(242,194,48,.3);color:var(--ink);border-bottom:0}
+.hero .btn{color:#0B0B0A}
+.hero .btn:hover{color:#0B0B0A}
+.hero .btn.line{color:var(--gold)}
+.hero .btn.line:hover{background:var(--gold);color:#0B0B0A}
+.hero .btn.soon{color:var(--mute);border-color:var(--mute)}
+.hero h1{text-shadow:1px 1px 0 #B88E1E,2px 2px 0 #A07A16,3px 3px 0 #876612,4px 4px 0 #6E520E,5px 5px 0 #553F0A,6px 6px 0 #3C2C07,14px 18px 28px rgba(0,0,0,.8)}
+.infobar{background:rgba(0,0,0,.78)}
+/* covers, photos and cards on yellow */
+.art,.embed{box-shadow:0 18px 36px rgba(60,40,0,.28)}
+.c-gold{background:#0B0B0A;color:var(--y)}
+.c-black{background:#0B0B0A;color:var(--y)}
+.c-bone{background:#F7F1E3;color:#0B0B0A}
+.screen .tag,.flag{background:#0B0B0A;color:var(--y);border-color:#0B0B0A}
+.play::after{border-left-color:var(--y)}
+.rostercard .name{--ink:#F4EEE0}
+.rostercard .name span{color:var(--y)}
+.label{background:var(--panel)}
+.ph{background:repeating-linear-gradient(135deg,rgba(11,11,10,.05) 0 14px,rgba(11,11,10,.09) 14px 28px);border-color:rgba(11,11,10,.4)}
+.ahead h1,.epkhead h1{color:#0B0B0A;text-shadow:3px 3px 0 rgba(255,255,255,.35),8px 10px 20px rgba(60,40,0,.25)}
+.cover .t{color:#F4EEE0}
+.statement p em{color:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+/* footer stays black, with the gold logo */
+.bigfoot{background:#0B0B0A;--ink:#F4EEE0;--mute:#B9AE97;--gold:#F2C230;--line:rgba(242,194,48,.25);border-top:0;color:var(--ink)}
