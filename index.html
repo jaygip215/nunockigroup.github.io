@@ -234,7 +234,7 @@
 {
 /* ============ SITE SETTINGS: fill in a link and its button turns on ============ */
 const SITE = {
-  presave: '',        // Curse pre-save link (UnitedMasters or a smart link)
+  presave: 'https://unitedmasters.com/m/curse-57', // Curse pre-save link (UnitedMasters, Spotify and Apple Music)
   curseSpotify: '',   // Curse on Spotify, after Jan 15
   curseApple: '',     // Curse on Apple Music, after Jan 15
   curseYoutube: '',   // Curse official video ID on YouTube, after release
@@ -309,7 +309,7 @@ $$('[data-link]').forEach(a => {
   a.href = k === 'email' ? 'mailto:' + v : v;
   if (a.dataset.show) a.textContent = v;
 });
-const navCta = $('.navlinks .cta'); if (!SITE.presave) navCta.textContent = 'Curse: Jan 15';
+const navCta = $('.navlinks .cta'); if (!SITE.presave) navCta.textContent = 'Curse: Jan 15'; else { navCta.textContent = 'Pre-save Curse'; navCta.href = SITE.presave; navCta.target = '_blank'; navCta.rel = 'noopener'; }
 
 /* countdown */
 const target = new Date(SITE.releaseAt).getTime();
